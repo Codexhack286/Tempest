@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview — Tempest</title><meta name="color-scheme" content="dark">
+<meta name="description" content="Tempest benchmarks weather-aware electricity forecasting for Indian states.">
+<link rel="stylesheet" href="static/css/site.css"></head>
+<body data-calm data-page="overview">
+<a class="skip" href="#main">Skip to content</a>
+<div class="atmosphere" aria-hidden="true"><canvas></canvas><div class="grain"></div></div>
+<div class="app"><aside class="rail" id="rail"><a class="wordmark" href="index.html"><i></i>Tempest</a>
+<nav aria-label="Sections"><div class="rail-group">Explore</div><a href="overview.html" aria-current="page">Overview<small>A</small></a><a href="models.html">Models<small>B</small></a><a href="forecast.html">Forecasts<small>C</small></a><a href="rolling.html">History<small>D</small></a><a href="data.html">Data quality<small>E</small></a><a href="protocol.html">Method<small>F</small></a><a href="export.html">Export<small>G</small></a></nav>
+<div class="rail-foot">Weather-aware electricity forecasts for seven Indian states.<br>Data through April 2024.</div></aside>
+<button class="btn btn-small rail-toggle" aria-controls="rail" aria-expanded="false">Menu</button><main class="main" id="main"><header class="page-head"><h1>Overview</h1><p>Does knowing the weather help predict how much electricity a state will use? Compare states, lead times and weather delays side by side.</p></header><div class="filters" role="group" aria-label="Filters"><label class="field"><span>Target</span><select class="select" id="f-target"><option value="energy_met_mu">Energy met (MU/day)</option><option value="peak_met_mw">Peak met (MW)</option><option value="peak_unmet_mw">Peak unmet (MW) · exploratory</option></select></label><label class="field"><span>Horizon</span><select class="select" id="f-horizon"><option value="1">1 day</option><option value="7">7 days</option><option value="14">14 days</option><option value="all">All horizons</option></select></label><label class="field"><span>Weather set</span><select class="select" id="f-weather"><option value="extended">Extended</option><option value="core">Core</option></select></label><div class="field"><span>Error metric</span><div class="segmented" id="f-metric" data-single role="group"><button aria-pressed="true" data-value="mae">MAE</button><button data-value="rmse">RMSE</button><button data-value="smape_pct">sMAPE %</button></div></div></div>
+<section class="block"><div class="block-head"><div><h2>Benchmark across states</h2><p>Each state’s best weather-aware model against a Ridge model that sees load history only.</p></div>
+<div class="segmented" id="f-quick-hz" data-single role="group" aria-label="Horizon quick switch"><button aria-pressed="true" data-value="1">1 day</button><button data-value="7">7 days</button><button data-value="14">14 days</button></div></div>
+<div class="notice" id="ov-notice" style="margin-bottom:1.5rem"><span>Loading benchmark summary…</span></div>
+<div class="table-wrap"><table id="ov-table" data-sortable><thead><tr>
+<th><button>State</button></th><th><button>Ridge MAE<br>MU/day</button></th><th><button>Ridge RMSE<br>MU/day</button></th><th style="text-align:left"><button>Best model</button></th><th><button>Best MAE<br>MU/day</button></th><th><button>Gain vs Ridge<br>%</button></th><th><button>Same-model gain<br>%</button></th><th><button>Paired / observed</button></th>
+</tr></thead><tbody></tbody></table></div></section>
+
+<section class="block"><div class="block-head"><div><h2>How error grows with lead time</h2><p>Same state, target and models at 1, 7 and 14 days ahead, plus delay sensitivity.</p></div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end">
+<label class="field"><span>Detail state</span><select class="select" id="ov-state"><option value="Karnataka">Karnataka</option><option value="Rajasthan">Rajasthan</option><option value="Kerala">Kerala</option><option value="Uttar Pradesh">Uttar Pradesh</option><option value="Assam">Assam</option><option value="Maharashtra">Maharashtra</option><option value="West Bengal">West Bengal</option></select></label>
+<div class="chips" id="hz-models"><button class="chip" style="--c:var(--series-d)" aria-pressed="true" data-series="load_only__ridge">Ridge, load only</button><button class="chip" style="--c:var(--series-a)" aria-pressed="true" data-series="weather_delay_0__ridge">Ridge + weather</button><button class="chip" style="--c:var(--series-b)" aria-pressed="true" data-series="weather_delay_0__ridge_hist_gb">Ridge+HGB + weather</button></div></div></div>
+<div class="grid-2"><div class="chart panel" id="hz-chart"></div>
+<div class="chart panel" id="delay-bar-chart"></div></div></section>
+
+<section class="block"><div class="block-head"><div><h2>Weather delay sensitivity</h2><p>Daily benchmark predictions as weather observation delay increases from 0 to 2 days.</p></div></div>
+<div class="chart panel" id="delay-series-chart"></div>
+<div class="chips" id="delay-chips" style="margin-top:1rem"><button class="chip" style="--c:var(--series-d)" aria-pressed="true" data-series="load_only">Load only</button><button class="chip" style="--c:var(--series-a)" aria-pressed="true" data-series="weather_delay_0">Delay 0</button><button class="chip" style="--c:var(--series-b)" data-series="weather_delay_1">Delay 1</button><button class="chip" style="--c:var(--series-c)" data-series="weather_delay_2">Delay 2</button></div>
+<p class="dim" id="delay-series-cap" style="margin-top:.75rem;font-size:var(--fs-0)"></p></section>
+</main></div><script src="static/js/field.js"></script><script src="static/js/ui.js"></script><script src="static/js/core.js"></script><script src="static/js/charts.js"></script><script src="static/js/pages-explore.js"></script><script src="static/js/pages-diagnostics.js"></script><script src="static/js/app.js"></script></body></html>
