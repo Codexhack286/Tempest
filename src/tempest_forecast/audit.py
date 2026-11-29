@@ -121,10 +121,16 @@ def audit_data(config_path: Path) -> dict:
         metric: describe_csv(raw_dir / data_config[file_key], "Date", data_config["states"])
         for metric, file_key in ELECTRICITY_FILES.items()
     }
-    return {
+    report: dict = {
         "electricity": electricity,
         "weather": describe_csv(raw_dir / data_config["weather_file"], "date"),
     }
+    if "weather_files" in data_config:
+        report["weather_by_state"] = {
+            state: describe_csv(raw_dir / filename, "date")
+            for state, filename in data_config["weather_files"].items()
+        }
+    return report
 
 
 def main() -> None:

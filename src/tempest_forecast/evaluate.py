@@ -1,13 +1,21 @@
 """Measure forecast errors on identical target dates for every model."""
 
+from collections.abc import Sequence
+
 import numpy as np
 import pandas as pd
 
-MODELS = ["persistence", "same_weekday", "ridge"]
+BASELINES = ["persistence", "same_weekday"]
+MODELS = [*BASELINES, "ridge"]
 
 
-def paired_mask(predictions: pd.DataFrame) -> pd.Series:
-    return predictions[["actual", *MODELS]].notna().all(axis=1)
+def resolve_models(models: Sequence[str] | None = None) -> list[str]:
+    return list(MODELS if models is None else models)
+
+
+def paired_mask(predictions: pd.DataFrame, models: Sequence[str] | None = None) -> pd.Series:
+    columns = resolve_models(models)
+    return predictions[["actual", *columns]].notna().all(axis=1)
 
 
 def score(actual: pd.Series, predicted: pd.Series) -> dict[str, float]:
@@ -23,25 +31,32 @@ def score(actual: pd.Series, predicted: pd.Series) -> dict[str, float]:
     }
 
 
-def summarize(predictions: pd.DataFrame) -> dict:
-    paired = predictions.loc[paired_mask(predictions)]
+def summarize(predictions: pd.DataFrame, models: Sequence[str] | None = None) -> dict:
+    selected_models = resolve_models(models)
+    paired = predictions.loc[paired_mask(predictions, selected_models)]
     usable = predictions["actual"].notna()
     return {
         "calendar_days": len(predictions),
         "observed_target_days": int(usable.sum()),
         "scorable_days_by_model": {
-            model: int((usable & predictions[model].notna()).sum()) for model in MODELS
+            model: int((usable & predictions[model].notna()).sum()) for model in selected_models
         },
         "paired_days": len(paired),
         "scores": {
-            model: score(paired["actual"], paired[model]) for model in MODELS
+            model: score(paired["actual"], paired[model]) for model in selected_models
         } if len(paired) else {},
     }
 
 
-def largest_errors(predictions: pd.DataFrame, limit: int = 10) -> list[dict]:
-    rows = predictions.loc[paired_mask(predictions), ["actual", "ridge"]].copy()
-    rows["absolute_error"] = (rows["actual"] - rows["ridge"]).abs()
+def largest_errors(
+    predictions: pd.DataFrame,
+    limit: int = 10,
+    model: str = "ridge",
+    models: Sequence[str] | None = None,
+) -> list[dict]:
+    mask = paired_mask(predictions, models)
+    rows = predictions.loc[mask, ["actual", model]].copy()
+    rows["absolute_error"] = (rows["actual"] - rows[model]).abs()
     rows = rows.nlargest(limit, "absolute_error")
     rows.index = rows.index.strftime("%Y-%m-%d")
     return rows.reset_index(names="target_date").to_dict("records")

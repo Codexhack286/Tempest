@@ -34,17 +34,23 @@ python -m tempest_forecast.prepare
 | Path | Purpose |
 | --- | --- |
 | `configs/karnataka.toml` | Input files, state selection, first forecast settings, and target-date windows |
+| `configs/karnataka_full.toml` | Multi-horizon (`1, 7, 14`d) and multi-model configuration for Karnataka |
+| `configs/all_states.toml` | Multi-state configuration covering 7 states with weather CSV mappings |
 | `src/tempest_forecast/audit.py` | CSV schema, coverage, calendar gaps, conflicting duplicates, and value checks |
 | `src/tempest_forecast/prepare.py` | State-day calendar and per-metric duplicate resolution |
 | `src/tempest_forecast/features.py` | Issue dates, load cutoffs, baseline source dates, and Ridge features |
-| `src/tempest_forecast/backtest.py` | Historical splits, fold-specific fitting, and validation-based Ridge selection |
+| `src/tempest_forecast/models.py` | Model registry (`ridge`, `ridge_hist_gb`, `hist_gb`, `random_forest`, `mlp`) and validation tuning |
+| `src/tempest_forecast/weather.py` | Core (temperature/dewpoint) and extended (21-field) weather feature builders |
+| `src/tempest_forecast/backtest.py` | Chronological, rolling-origin, and multi-horizon backtests with fold-specific fitting |
 | `src/tempest_forecast/evaluate.py` | Paired MAE, RMSE, sMAPE, and largest validation errors |
+| `src/tempest_forecast/experiment.py` | Matched load-only vs delayed weather comparisons, block bootstrap uncertainty, and plots |
 | `data/raw/` | Original input files, preserved byte for byte |
-| `data/processed/electricity_daily.csv` | Complete daily calendar for the five configured states, with one status column per electricity metric |
-| `reports/audit/karnataka.json` | Audit report for the four bundled CSVs |
+| `data/processed/electricity_daily.csv` | Complete daily calendar for the configured states, with one status column per electricity metric |
+| `reports/audit/karnataka.json` | Audit report for the bundled CSVs (`all_states.json` covers all 7 weather-equipped states) |
 | `reports/predictions/karnataka_load_only.csv` | Validation and benchmark predictions, actuals, source dates, and paired-score eligibility |
 | `reports/metrics/karnataka_load_only.json` | Model selection, coverage, labels used for fitting, paired scores, and errors by year |
-| `tests/` | Tests for raw data quality, preparation, calendar-day lags, forecast cutoffs, and paired scores |
+| `reports/experiments/` | Per-state, multi-horizon, and rolling weather experiment predictions, metrics, uncertainty, and figures |
+| `tests/` | Tests for raw data quality, preparation, lags, cutoffs, nonlinear models, rolling folds, and multi-horizon CLI |
 
 The starter archive includes the raw files and the audit report. Git ignores data and generated reports. Run `git init -b main` after extraction if this directory needs a new local Git repository.
 
@@ -95,4 +101,10 @@ The first weather run gives benchmark MAE of 6.336 MU/day at zero delay against 
 
 Package installation in the current session is blocked by DNS. The experiments were executed using the existing Python 3.12 environment in `../MetaQuery/.venv/`, with NumPy 2.5.2, pandas 2.3.3, scikit-learn 1.9.0, and Matplotlib 3.11.1. Exact locked-environment reproduction remains pending.
 
-The next experiments are nonlinear comparisons and earlier rolling-origin folds. Later scope includes peak met, direct 7- and 14-day forecasts, and additional states. Peak unmet remains exploratory given Karnataka's zero positive validation days under the proposed threshold.
+The next experiments (nonlinear model comparisons, 8-fold rolling-origin backtests, direct 7- and 14-day horizons, 21-field extended weather features, `peak_met_mw`, and 7-state runs covering Karnataka, Rajasthan, Kerala, Uttar Pradesh, Assam, Maharashtra, and West Bengal) have been implemented and executed; see [PROGRESSION.md](PROGRESSION.md) for the full 7-state benchmark summary.
+
+```powershell
+# Multi-horizon, multi-model, and extended weather across states/targets
+python -m tempest_forecast.experiment --config configs/all_states.toml --state Rajasthan --target energy_met_mu --weather-features extended
+python -m tempest_forecast.experiment --config configs/karnataka.toml --models ridge,ridge_hist_gb,hist_gb,random_forest,mlp --rolling
+```

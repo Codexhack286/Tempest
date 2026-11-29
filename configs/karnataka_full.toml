@@ -1,0 +1,27 @@
+[data]
+raw_dir = "data/raw"
+states = ["Karnataka", "Rajasthan", "Kerala", "Uttar Pradesh", "Assam"]
+energy_file = "corrected_daily_energy_met_MU.csv"
+peak_file = "corrected_peak_met_MW.csv"
+shortfall_file = "peak_unmet_MW.csv"
+weather_file = "Karnataka.csv"
+
+[forecast]
+state = "Karnataka"
+target = "energy_met_mu"
+horizons_days = [1, 7, 14]
+models = ["ridge", "ridge_hist_gb", "hist_gb", "random_forest", "mlp"]
+load_lags_days = [0, 1, 7, 28]
+rolling_window_days = 7
+rolling_min_observations = 5
+load_delay_days = 0
+weather_delay_days = 0
+clip_non_negative = true
+
+[splits]
+train_start = 2013-01-01
+train_end = 2019-12-31
+validation_start = 2020-01-01
+validation_end = 2021-12-31
+benchmark_start = 2022-01-01
+benchmark_end = 2024-04-28
