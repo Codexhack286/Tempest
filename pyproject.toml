@@ -11,10 +11,23 @@ dev = ["pytest>=8"]
 
 [project.scripts]
 tempest-audit = "tempest_forecast.audit:main"
+tempest-ui = "tempest_forecast.server:main"
 
 [build-system]
 requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+tempest_forecast = [
+    "web/*.html",
+    "web/static/css/*.css",
+    "web/static/js/*.js",
+    "web/static/fonts/*",
+]

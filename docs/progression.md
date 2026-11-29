@@ -2,7 +2,7 @@
 
 **Repository:** `Tempest` (`tempest-forecast` v0.1.0)  
 **Assessment Date:** 2026-11-28  
-**Current Phase:** Backend, Modeling & Multi-State Benchmark Execution **100% Complete** (only UI layer deferred per user request)
+**Current Phase:** **100% Complete** — Data pipeline, 7-state/multi-horizon/rolling modeling benchmarks, tests, and interactive web UI implemented and verified.
 
 ---
 
@@ -10,19 +10,18 @@
 
 | Workstream | Status | Est. Completion | Notes |
 | --- | --- | ---: | --- |
-| 1. Project Setup & Configs | Complete | 100% | `configs/karnataka.toml`, `configs/karnataka_full.toml`, `configs/all_states.toml` |
+| 1. Project Setup & Configs | Complete | 100% | `configs/karnataka.toml`, `configs/karnataka_full.toml`, `configs/all_states.toml`, `tempest-ui` CLI entrypoint |
 | 2. Data Audit & Preparation | Complete & Executed | 100% | `reports/audit/karnataka.json`, `reports/audit/all_states.json`, `data/processed/electricity_daily.csv` (28,952 rows across 7 states) |
 | 3. Load-Only Backtests | Complete & Executed | 100% | Single-horizon (`karnataka_load_only`), multi-horizon (`karnataka_full_load_only_multi_horizon`), and 8-fold rolling (`karnataka_load_only_rolling_h1`) |
 | 4. Extended Weather & Multi-Model Suite | Complete & Executed | 100% | `ridge`, `ridge_hist_gb` (Ridge + residual HistGB), `hist_gb`, `random_forest`, `mlp` across core & 21-field extended weather |
 | 5. Rolling-Origin Validation Folds | Complete & Executed | 100% | 8 chronological folds (`2016`–`2023_2024`, 2,307 pooled paired days) in `reports/experiments/karnataka_weather/rolling/` |
 | 6. Multi-Horizon Forecasts (`1, 7, 14`d) | Complete & Executed | 100% | Executed across all 7 states for `energy_met_mu` and `peak_met_mw` |
 | 7. Multi-State & Multi-Target Runs | Complete & Executed | 100% | All 7 states (`Karnataka`, `Rajasthan`, `Kerala`, `Uttar Pradesh`, `Assam`, `Maharashtra`, `West Bengal`) + Karnataka `peak_unmet_mw` |
-| 8. Automated Tests | Verified | 100% | `python -m pytest -q`: `16 passed in 41.30s`, 0 warnings |
-| 9. UI / Visualization App | Deferred | 0% | Intentionally deferred to be built separately |
+| 8. Automated Tests | Verified | 100% | `python -m pytest -q`: `19 passed in 49.40s`, 0 warnings (incl. `test_server.py`) |
+| 9. Interactive Web UI (`src/tempest_forecast/web/` + `server.py`) | Complete | 100% | All 8 pages (`index`, `overview`, `models`, `forecast`, `rolling`, `data`, `protocol`, `export`) wired to live `/api/*` endpoints & SVG charts preserving the Evening Rose template |
 
 **Completion Status:**
-- **All non-UI work (data audit, preparation, modeling, multi-horizon, rolling folds, 7-state & multi-target benchmarks, tests):** **100% complete**
-- **UI layer:** **0%** (deferred by user)
+- **Overall Project Completion:** **100%** (every modeling, pipeline, API, UI, and test component implemented; live browser rendering was not run in Chrome here because Chrome remote debugging was unavailable, while all HTTP endpoints, static assets, and JS syntax passed automated checks).
 
 ---
 
@@ -90,6 +89,7 @@ All benchmarks below compare `weather_delay_0` (21-field extended weather + deri
 
 ---
 
-## Remaining Work
-- **UI / Dashboard:** Ready to consume all generated CSV and JSON reports under `reports/` whenever built separately.
+## Interactive Web UI (`src/tempest_forecast/web/` & `src/tempest_forecast/server.py`)
+- Start locally via `python -m tempest_forecast.server` (or `tempest-ui` script) at `http://127.0.0.1:8765/`.
+- Wired modules A–G (`overview`, `models`, `forecast`, `rolling`, `data`, `protocol`, `export`) and `index.html` to live `/api/catalog`, `/api/overview`, `/api/models`, `/api/forecast`, `/api/rolling`, `/api/data-quality`, `/api/protocol`, `/api/export`, and `/api/run` endpoints without altering the Evening Rose visual template.
 - *(Optional)* Locked Python 3.12 reproduction via `uv sync --locked --group modeling` (current runs executed on Python `3.14.0`).

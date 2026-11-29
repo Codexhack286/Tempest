@@ -1,0 +1,56 @@
+/* Tempest design tokens — palette from "Evening rose" */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  /* Brand palette (from the supplied swatch) */
+  --rose:      #DCA1A1;
+  --clay:      #996666;
+  --plum:      #8E4585;
+  --graphite:  #4A4A4A;
+
+  /* Dark surfaces derived from the palette */
+  --bg:        #151013;   /* page */
+  --bg-raise:  #1D161B;   /* panels, selects */
+  --bg-sunk:   #110D10;   /* inputs, wells */
+  --line:      #342A31;   /* hairlines */
+  --line-strong:#4A4A4A;  /* graphite: stronger outlines */
+
+  /* Text */
+  --text:      #F2E8E8;
+  --text-soft: #C9B8BB;
+  --text-mute: #9A888D;   /* >= 4.5:1 on --bg */
+
+  /* Accent roles */
+  --accent:        var(--rose);     /* primary highlights, links, focus */
+  --accent-strong: #E9B7B7;
+  --series-a: #DCA1A1;    /* rose  */
+  --series-b: #C37BBA;    /* plum, lightened for dark bg */
+  --series-c: #B88080;    /* clay, lightened */
+  --series-d: #9C9CA6;    /* neutral cool grey */
+  --series-e: #F0D3C4;    /* pale blush */
+  --good:  #9BC9A8;
+  --warn:  #E3B77A;
+
+  /* Type */
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-0: 0.8125rem;   /* 13 */
+  --fs-1: 0.9375rem;   /* 15 body */
+  --fs-2: 1.0625rem;   /* 17 */
+  --fs-3: 1.375rem;    /* 22 */
+  --fs-4: 1.875rem;    /* 30 */
+  --fs-5: clamp(2.25rem, 4vw, 3.25rem);
+  --fs-hero: clamp(4.5rem, 15vw, 13rem);
+
+  /* Space + shape */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-pill: 999px;
+  --rail-w: 15rem;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Weather-aware electricity forecasting — Tempest</title>
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Tempest benchmarks weather-aware electricity forecasting for Indian states.">
+    <link rel="stylesheet" href="static/css/site.css">
+</head>
+
+<body data-page="index">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="atmosphere" aria-hidden="true"><canvas></canvas>
+        <div class="grain"></div>
+    </div>
+
+    <header class="topbar"><a class="wordmark" href="index.html"><i></i>Tempest</a>
+        <nav aria-label="Main"><a href="#question">The question</a><a href="#states">States</a><a
+                href="overview.html">Explore</a><a href="protocol.html">Method</a></nav>
+    </header>
+    <main id="main">
+        <section class="hero">
+            <div class="hero-title">
+                <h1>Tempest</h1>
+                <p class="lede">Does tomorrow’s weather change how much power a state will need? We tested it across
+                    seven Indian states.</p>
+                <div class="hero-actions"><a class="btn btn-primary" href="overview.html">Explore the results</a><a
+                        class="btn" href="protocol.html">How it works</a></div>
+            </div>
+            <div class="hero-foot"><span>Daily forecasts, 1 to 14 days ahead</span></div>
+        </section>
+
+        <section class="band narrow" id="question">
+            <div class="split">
+                <h2 class="statement">Power demand follows the weather. <span>Forecasts don’t always.</span></h2>
+                <div class="prose">
+                    <p>Grid operators plan generation a day or more ahead. Heat waves, humid spells and cool nights all
+                        shift how much electricity people use.</p>
+                    <p>Tempest compares forecasts that only see past demand with forecasts that also see ERA5 weather
+                        observations, scored on exactly the same days, so the difference is easy to trust.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band">
+            <div class="facts">
+                <div class="fact"><b>Seven states</b>
+                    <p>From Kerala’s coast to Rajasthan’s desert, each with its own weather and its own demand pattern.
+                    </p>
+                </div>
+                <div class="fact"><b>Three lead times</b>
+                    <p>One day, one week and two weeks ahead, because the value of weather changes with distance.</p>
+                </div>
+                <div class="fact"><b>Honest scoring</b>
+                    <p>Every model is tested on dates it has never seen, with confidence intervals on the gains.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band narrow" id="states">
+            <div class="split-top">
+                <h2 class="statement">Pick a state.</h2>
+            </div>
+            <ul class="index">
+                <li><a href="overview.html?state=Karnataka" data-state="Karnataka"><span
+                            class="name">Karnataka</span><span class="meta">Energy met · Peak met · Peak
+                            unmet</span></a></li>
+                <li><a href="overview.html?state=Rajasthan" data-state="Rajasthan"><span
+                            class="name">Rajasthan</span><span class="meta">Energy met · Peak met</span></a></li>
+                <li><a href="overview.html?state=Kerala" data-state="Kerala"><span class="name">Kerala</span><span
+                            class="meta">Energy met · Peak met</span></a></li>
+                <li><a href="overview.html?state=Uttar%20Pradesh" data-state="Uttar Pradesh"><span class="name">Uttar
+                            Pradesh</span><span class="meta">Energy met · Peak met</span></a></li>
+                <li><a href="overview.html?state=Assam" data-state="Assam"><span class="name">Assam</span><span
+                            class="meta">Energy met · Peak met</span></a></li>
+                <li><a href="overview.html?state=Maharashtra" data-state="Maharashtra"><span
+                            class="name">Maharashtra</span><span class="meta">Energy met · Peak met</span></a></li>
+                <li><a href="overview.html?state=West%20Bengal" data-state="West Bengal"><span class="name">West
+                            Bengal</span><span class="meta">Energy met · Peak met</span></a></li>
+            </ul>
+        </section>
+
+        <section class="band narrow">
+            <div class="split">
+                <h2 class="statement">Look closer at any day.</h2>
+                <div class="prose">
+                    <p>Open a forecast and see what the model knew, when it knew it, and where it went wrong. Every
+                        prediction lists the dates of the data behind it.</p>
+                    <p style="margin-top:1.5rem"><a class="btn" href="forecast.html">Open the forecast viewer</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><span>Tempest · Weather-aware electricity forecasting</span><span>Weather: ERA5 ·
+            Electricity: state daily reports</span></footer>
+    <script src="static/js/field.js"></script>
+    <script src="static/js/ui.js"></script>
+    <script src="static/js/core.js"></script>
+    <script src="static/js/charts.js"></script>
+    <script src="static/js/pages-explore.js"></script>
+    <script src="static/js/pages-diagnostics.js"></script>
+    <script src="static/js/app.js"></script>
+</body>
+
+</html>
